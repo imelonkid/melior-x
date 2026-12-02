@@ -1,6 +1,6 @@
 {
   "name": "melior-x",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Minimalist layout, custom width, and multi-theme browser extension for X (Twitter).",
   "type": "module",

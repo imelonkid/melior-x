@@ -139,6 +139,20 @@ async function requestTranslation(params: {
 }
 
 export default defineBackground(() => {
+  // Force-refresh toolbar action icon on reload/update to bypass Chrome's stale icon cache
+  void browser.action
+    .setIcon({
+      path: {
+        16: 'icon/16.png',
+        32: 'icon/32.png',
+        48: 'icon/48.png',
+        128: 'icon/128.png',
+      },
+    })
+    .catch(() => {
+      // Ignore if action icon API is unavailable
+    });
+
   browser.runtime.onMessage.addListener((message: unknown) => {
     const msg = message as RuntimeMessage | null;
     if (!msg || typeof msg !== 'object') return undefined;
