@@ -16,7 +16,7 @@
 
 <br />
 
-<img src="./docs/assets/hero-banner.png" alt="Melior X 主宣传图" width="100%" />
+<img src="./docs/assets/hero-banner.png?v=2" alt="Melior X 主宣传图" width="100%" />
 
 </div>
 
@@ -54,7 +54,7 @@
 ## ⚡ 核心功能
 
 <div align="center">
-  <img src="./docs/assets/features-showcase.png" alt="Melior X 核心功能" width="100%" />
+  <img src="./docs/assets/features-showcase.png?v=2" alt="Melior X 核心功能" width="100%" />
 </div>
 
 ### 📐 布局与空间重构

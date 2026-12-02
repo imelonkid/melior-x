@@ -16,7 +16,7 @@ English · [简体中文](./README.zh-CN.md)
 
 <br />
 
-<img src="./docs/assets/hero-banner.png" alt="Melior X Hero Banner" width="100%" />
+<img src="./docs/assets/hero-banner.png?v=2" alt="Melior X Hero Banner" width="100%" />
 
 </div>
 
@@ -54,7 +54,7 @@ Existing minimalist Twitter/X extensions strip away the right sidebar — **only
 ## ⚡ Features
 
 <div align="center">
-  <img src="./docs/assets/features-showcase.png" alt="Melior X Core Features" width="100%" />
+  <img src="./docs/assets/features-showcase.png?v=2" alt="Melior X Core Features" width="100%" />
 </div>
 
 ### 📐 Layout & Space
