@@ -1,0 +1,757 @@
+/* ==========================================================================
+   Melior X — Minimal Layout & Multi-Theme CSS Engine
+   Driven by html[data-mx-*] attributes and CSS custom properties.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Layout: Hide Right Sidebar & Adjustable Centered Timeline
+   -------------------------------------------------------------------------- */
+
+html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-hide-right="true"]
+  [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+
+/* Remove X's rigid 990px/1050px wrapper constraints so primaryColumn can expand freely */
+html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-hide-right="true"]
+  main[role="main"] {
+  align-items: stretch !important;
+  flex-grow: 1 !important;
+  width: 100% !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-hide-right="true"]
+  main[role="main"] > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-hide-right="true"]
+  main[role="main"] > div > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  justify-content: center !important;
+}
+
+/* Adjustable primary timeline width */
+html[data-mx-enabled="true"][data-mx-route="timeline"] [data-testid="primaryColumn"] {
+  max-width: var(--mx-timeline-width, 760px) !important;
+  width: min(100%, var(--mx-timeline-width, 760px)) !important;
+  flex-grow: 1 !important;
+  transition: max-width 180ms ease, width 180ms ease;
+}
+
+/* Ensure inner tweet / composer / timeline containers stretch cleanly with primaryColumn */
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] > div > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] section[role="region"],
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] section[role="region"] > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] section[role="region"] > div > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] [aria-label*="Timeline"],
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] [data-testid="cellInnerDiv"],
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div > div,
+html[data-mx-enabled="true"][data-mx-route="timeline"]
+  [data-testid="primaryColumn"] article[data-testid="tweet"] {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Center primaryColumn symmetrically when enabled */
+html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-center="true"]
+  [data-testid="primaryColumn"] {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Left Navigation Rail (Compact 76px vs Slim Expanded 232px)
+   -------------------------------------------------------------------------- */
+
+html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] {
+  flex-grow: 0 !important;
+  align-items: flex-start !important;
+  width: 232px !important;
+  min-width: 232px !important;
+  max-width: 232px !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div,
+html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div > div,
+html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div > div > div {
+  width: 232px !important;
+  min-width: 232px !important;
+  max-width: 232px !important;
+  align-items: flex-start !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="false"]
+  header[role="banner"] > div > div > div {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] {
+  flex-grow: 0 !important;
+  align-items: flex-start !important;
+  width: 76px !important;
+  min-width: 76px !important;
+  max-width: 76px !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div,
+html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div > div,
+html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div > div > div {
+  width: 76px !important;
+  min-width: 76px !important;
+  max-width: 76px !important;
+  align-items: center !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  header[role="banner"] > div > div > div {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+/* Hide text labels in left nav when compact mode is active */
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  header[role="banner"] nav[role="navigation"] a > div > div:nth-child(2),
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  header[role="banner"] nav[role="navigation"] button > div > div:nth-child(2),
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] > div:nth-child(2),
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] > div:nth-child(3) {
+  display: none !important;
+}
+
+/* Make left Post button circular with a crisp '+' icon in compact mode */
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  [data-testid="SideNav_NewTweet_Button"] {
+  min-width: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  [data-testid="SideNav_NewTweet_Button"] > * {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-compact-nav="true"]
+  [data-testid="SideNav_NewTweet_Button"]::after {
+  content: "+";
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Individual Left Nav Item Toggles */
+html[data-mx-enabled="true"][data-mx-hide-nav-grok="true"]
+  header[role="banner"] a[href="/i/grok"],
+html[data-mx-enabled="true"][data-mx-hide-nav-grok="true"]
+  [data-testid="GrokDrawer"],
+html[data-mx-enabled="true"][data-mx-hide-nav-grok="true"]
+  button[aria-label*="Grok"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-premium="true"]
+  header[role="banner"] a[href="/i/premium_sign_up"],
+html[data-mx-enabled="true"][data-mx-hide-nav-premium="true"]
+  header[role="banner"] a[href="/i/verified-choose"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-verified-orgs="true"]
+  header[role="banner"] a[href="/i/verified-orgs-signup"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-communities="true"]
+  header[role="banner"] a[href$="/communities"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-explore="true"]
+  header[role="banner"] a[href="/explore"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-bookmarks="true"]
+  header[role="banner"] a[href="/i/bookmarks"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-lists="true"]
+  header[role="banner"] a[href$="/lists"] {
+  display: none !important;
+}
+
+html[data-mx-enabled="true"][data-mx-hide-nav-creator-studio="true"]
+  header[role="banner"] a[href="/i/jf/creators/studio"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Multi-Theme Engine (Light / Warm Paper / Charcoal / OLED Black)
+   -------------------------------------------------------------------------- */
+
+html[data-mx-enabled="true"][data-mx-dark="true"] {
+  color-scheme: dark !important;
+}
+
+html[data-mx-enabled="true"][data-mx-dark="false"] {
+  color-scheme: light !important;
+}
+
+html[data-mx-enabled="true"],
+html[data-mx-enabled="true"] body,
+html[data-mx-enabled="true"] #react-root,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"],
+html[data-mx-enabled="true"] header[role="banner"] {
+  background-color: var(--mx-bg) !important;
+  color: var(--mx-text-primary) !important;
+}
+
+/* Map X's native inline canvas backgrounds (Light / Dim / Lights Out) to theme bg */
+html[data-mx-enabled="true"] [style*="background-color: rgb(255, 255, 255)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(21, 32, 43)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(0, 0, 0)"] {
+  background-color: var(--mx-bg) !important;
+}
+
+/* Frosted sticky header bars, top tablist & detail/profile back header bar */
+html[data-mx-enabled="true"] [style*="background-color: rgba(255, 255, 255,"],
+html[data-mx-enabled="true"] [style*="background-color: rgba(21, 32, 43,"],
+html[data-mx-enabled="true"] [style*="background-color: rgba(0, 0, 0,"],
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([role="tablist"]),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="app-bar-back"]),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:first-child:has(h2[role="heading"]) {
+  background-color: var(--mx-header-glass) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([role="tablist"]) > div,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([role="tablist"]) > div > div,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="tablist"],
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="tab"],
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="app-bar-back"]) div:not([data-testid="app-bar-back"]):not([data-testid="app-bar-back"] *),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:first-child:has(h2[role="heading"]) div:not(button):not(button *) {
+  background-color: transparent !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="app-bar-back"]) h2[role="heading"],
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:first-child:has(h2[role="heading"]) h2[role="heading"],
+html[data-mx-enabled="true"] [data-testid="app-bar-back"] svg {
+  color: var(--mx-text-primary) !important;
+}
+
+/* Top composer box, inline reply box (detail page) & modal composer */
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="tweetTextarea_0"]),
+html[data-mx-enabled="true"] [data-testid="cellInnerDiv"]:has([data-testid="tweetTextarea_0"]),
+html[data-mx-enabled="true"] [role="dialog"]:has([data-testid="tweetTextarea_0"]) {
+  background-color: var(--mx-bg) !important;
+}
+
+/* Strip any nested white/light spacer bars inside composer or reply boxes */
+html[data-mx-enabled="true"]
+  [data-testid="primaryColumn"]
+  > div
+  > div:has([data-testid="tweetTextarea_0"])
+  div:not([data-testid="tweetButtonInline"]):not([data-testid="tweetButtonInline"] *):not([data-testid="tweetTextarea_0_label"]),
+html[data-mx-enabled="true"]
+  [data-testid="cellInnerDiv"]:has([data-testid="tweetTextarea_0"])
+  div:not([data-testid="tweetButtonInline"]):not([data-testid="tweetButtonInline"] *):not([data-testid="tweetTextarea_0_label"]),
+html[data-mx-enabled="true"]
+  [role="dialog"]:has([data-testid="tweetTextarea_0"])
+  div:not([data-testid="tweetButton"]):not([data-testid="tweetButton"] *):not([data-testid="tweetTextarea_0_label"]) {
+  background-color: transparent !important;
+}
+
+/* Keep Draft.js editor layer transparent so placeholder text stays visible */
+html[data-mx-enabled="true"] [data-testid="tweetTextarea_0"],
+html[data-mx-enabled="true"] .DraftEditor-editorContainer {
+  background-color: transparent !important;
+}
+
+/* Single clean theme-aware input surface (avoid nested double borders) */
+html[data-mx-enabled="true"] [data-testid="tweetTextarea_0_label"] {
+  background-color: var(--mx-elevated) !important;
+  border: 1px solid var(--mx-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  min-height: 44px !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-mx-enabled="true"] [data-testid="tweetTextarea_0_label"]:focus-within {
+  border-color: var(--mx-accent, #1d9bf0) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mx-accent, #1d9bf0) 18%, transparent) !important;
+}
+
+/* Composer placeholder & caret text color */
+html[data-mx-enabled="true"] .public-DraftEditorPlaceholder-root,
+html[data-mx-enabled="true"] .public-DraftEditorPlaceholder-inner {
+  color: var(--mx-text-secondary) !important;
+  opacity: 0.9 !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="tweetTextarea_0"] {
+  color: var(--mx-text-primary) !important;
+}
+
+/* Elevated surfaces, search inputs, hover cards, dialogs */
+html[data-mx-enabled="true"] [style*="background-color: rgb(247, 249, 249)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(239, 243, 244)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(22, 24, 28)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(30, 39, 50)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(32, 35, 39)"],
+html[data-mx-enabled="true"] [role="menu"] {
+  background-color: var(--mx-elevated) !important;
+}
+
+/* Search bar (Explore / Search page before & after typing) */
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) {
+  background-color: var(--mx-header-glass) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+html[data-mx-enabled="true"]
+  [data-testid="primaryColumn"]
+  > div
+  > div:has(form[role="search"])
+  div:not([data-testid="SearchBox_Search_Input_label"]) {
+  background-color: transparent !important;
+}
+
+html[data-mx-enabled="true"] form[role="search"],
+html[data-mx-enabled="true"] form[role="search"] > div {
+  background-color: transparent !important;
+}
+
+html[data-mx-enabled="true"] form[role="search"] > div > div:has([data-testid="SearchBox_Search_Input"]),
+html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input_label"] {
+  background-color: var(--mx-elevated) !important;
+  border: 1px solid var(--mx-border) !important;
+  color: var(--mx-text-primary) !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input"] {
+  background-color: transparent !important;
+  color: var(--mx-text-primary) !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input"]::placeholder {
+  color: var(--mx-text-secondary) !important;
+}
+
+html[data-mx-enabled="true"] form[role="search"] svg {
+  color: var(--mx-text-secondary) !important;
+}
+
+/* Modal dialogs (e.g. Edit Timelines, Lists, Settings modals)
+   Fill dialog containers with a solid theme surface (excluding backdrop mask & buttons). */
+html[data-mx-enabled="true"] [role="dialog"] {
+  color: var(--mx-text-primary) !important;
+}
+
+html[data-mx-enabled="true"]
+  [role="dialog"]
+  div:not([data-testid="mask"]):not([role="button"]):not([role="button"] *):not(button):not(button *):not([data-testid="tweetTextarea_0_label"]):not([data-testid="tweetTextarea_0"]):not(.DraftEditor-editorContainer) {
+  background-color: var(--mx-elevated) !important;
+  color: var(--mx-text-primary) !important;
+}
+
+html[data-mx-enabled="true"] [role="dialog"] svg:not(button svg):not([role="button"] svg) {
+  color: var(--mx-text-secondary) !important;
+}
+
+html[data-mx-enabled="true"] [role="dialog"] input[type="text"],
+html[data-mx-enabled="true"] [role="dialog"] input[type="search"],
+html[data-mx-enabled="true"] [role="dialog"] input:not([type]) {
+  background-color: var(--mx-surface-hover) !important;
+  color: var(--mx-text-primary) !important;
+  border: 1px solid var(--mx-border) !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+}
+
+html[data-mx-enabled="true"] [role="dialog"] input::placeholder {
+  color: var(--mx-text-secondary) !important;
+}
+
+html[data-mx-enabled="true"] [role="dialog"] h1,
+html[data-mx-enabled="true"] [role="dialog"] h2,
+html[data-mx-enabled="true"] [role="dialog"] h3,
+html[data-mx-enabled="true"] [role="dialog"] span:not(button span):not([role="button"] span) {
+  color: var(--mx-text-primary) !important;
+}
+
+/* Primary text mapping:
+   - On light themes, only remap dark text (never overwrite white text inside dark buttons).
+   - On dark themes, remap both dark and light text tokens to theme primary text. */
+html[data-mx-enabled="true"] [style*="color: rgb(15, 20, 25)"] {
+  color: var(--mx-text-primary) !important;
+}
+
+html[data-mx-enabled="true"][data-mx-dark="true"] [style*="color: rgb(231, 233, 234)"],
+html[data-mx-enabled="true"][data-mx-dark="true"] [style*="color: rgb(247, 249, 249)"] {
+  color: var(--mx-text-primary) !important;
+}
+
+/* Preserve crisp contrast on solid dark buttons (e.g. Post / Follow) */
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"],
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] span,
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] svg,
+html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"] span {
+  color: #ffffff !important;
+}
+
+html[data-mx-enabled="true"][data-mx-dark="true"] [data-testid="SideNav_NewTweet_Button"] {
+  background-color: var(--mx-accent, #1d9bf0) !important;
+  color: #ffffff !important;
+}
+
+/* Prevent browser default blue/purple link colors on left navigation icons */
+html[data-mx-enabled="true"] header[role="banner"] a,
+html[data-mx-enabled="true"] header[role="banner"] a:visited,
+html[data-mx-enabled="true"] header[role="banner"] button {
+  color: var(--mx-text-primary) !important;
+}
+
+/* Secondary / muted text mapping */
+html[data-mx-enabled="true"] [style*="color: rgb(83, 100, 113)"],
+html[data-mx-enabled="true"] [style*="color: rgb(113, 118, 123)"],
+html[data-mx-enabled="true"] [style*="color: rgb(139, 152, 165)"] {
+  color: var(--mx-text-secondary) !important;
+}
+
+/* Borders & Dividers */
+html[data-mx-enabled="true"] [style*="border-color: rgb(239, 243, 244)"],
+html[data-mx-enabled="true"] [style*="border-color: rgb(47, 51, 54)"],
+html[data-mx-enabled="true"] [style*="border-color: rgb(56, 68, 77)"],
+html[data-mx-enabled="true"] [style*="border-bottom-color: rgb(239, 243, 244)"],
+html[data-mx-enabled="true"] [style*="border-bottom-color: rgb(47, 51, 54)"],
+html[data-mx-enabled="true"] [style*="border-bottom-color: rgb(56, 68, 77)"] {
+  border-color: var(--mx-border) !important;
+}
+
+/* Soft borders option: remove heavy side frame lines on primaryColumn */
+html[data-mx-enabled="true"][data-mx-soft-borders="true"] [data-testid="primaryColumn"] {
+  border-left-color: var(--mx-border-soft) !important;
+  border-right-color: var(--mx-border-soft) !important;
+}
+
+/* Tweet hover surface */
+html[data-mx-enabled="true"] article[data-testid="tweet"] {
+  transition: background-color 140ms ease;
+}
+
+html[data-mx-enabled="true"] article[data-testid="tweet"]:hover {
+  background-color: var(--mx-surface-hover) !important;
+}
+
+/* SVG icons in dark themes inherit crisp primary/secondary color */
+html[data-mx-enabled="true"] header[role="banner"] svg,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] svg {
+  color: inherit;
+}
+
+/* Accent color overrides (X brand blue -> user accent) */
+html[data-mx-enabled="true"] [style*="color: rgb(29, 155, 240)"] {
+  color: var(--mx-accent, #1d9bf0) !important;
+}
+
+html[data-mx-enabled="true"] [style*="background-color: rgb(29, 155, 240)"] {
+  background-color: var(--mx-accent, #1d9bf0) !important;
+}
+
+html[data-mx-enabled="true"] [style*="border-color: rgb(29, 155, 240)"] {
+  border-color: var(--mx-accent, #1d9bf0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography & Readability
+   -------------------------------------------------------------------------- */
+
+html[data-mx-enabled="true"][data-mx-font-size="sm"] [data-testid="tweetText"] {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+html[data-mx-enabled="true"][data-mx-font-size="md"] [data-testid="tweetText"] {
+  font-size: 15.5px !important;
+  line-height: 1.58 !important;
+}
+
+html[data-mx-enabled="true"][data-mx-font-size="lg"] [data-testid="tweetText"] {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Feed Declutter: Views, Metrics & Marked Ads
+   -------------------------------------------------------------------------- */
+
+/* Hide view count link under tweets */
+html[data-mx-enabled="true"][data-mx-hide-views="true"]
+  article[data-testid="tweet"] a[href*="/analytics"] {
+  display: none !important;
+}
+
+/* Hide numeric counts next to reply / retweet / like buttons */
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="reply"] [data-testid="app-text-transition-container"],
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="retweet"] [data-testid="app-text-transition-container"],
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="unretweet"] [data-testid="app-text-transition-container"],
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="like"] [data-testid="app-text-transition-container"],
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="unlike"] [data-testid="app-text-transition-container"],
+html[data-mx-enabled="true"][data-mx-hide-metrics="true"]
+  article[data-testid="tweet"] [data-testid="bookmark"] [data-testid="app-text-transition-container"] {
+  display: none !important;
+}
+
+/* Smoothly collapse ads/promoted cells tagged by content script without breaking virtual scroll */
+html[data-mx-enabled="true"] [data-mx-hidden-ad="true"] {
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hover Image Zoom Preview Overlay
+   -------------------------------------------------------------------------- */
+
+#mx-hover-zoom-overlay {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 130ms ease, transform 130ms ease;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--mx-elevated, #16181c);
+  border: 1px solid var(--mx-border, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+#mx-hover-zoom-overlay.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#mx-hover-zoom-overlay.is-pinned {
+  pointer-events: auto;
+  cursor: grab;
+  border-color: var(--mx-accent, #1d9bf0);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--mx-accent, #1d9bf0) 45%, transparent);
+}
+
+#mx-hover-zoom-overlay.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+#mx-hover-zoom-img {
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+#mx-hover-zoom-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(15, 18, 24, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 11px;
+  color: #f1f5f9;
+}
+
+#mx-hover-zoom-overlay.is-pinned #mx-hover-zoom-toolbar {
+  display: inline-flex;
+}
+
+#mx-hover-zoom-toolbar .mx-zoom-badge {
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+}
+
+#mx-hover-zoom-toolbar .mx-zoom-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+#mx-hover-zoom-toolbar .mx-zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#mx-hover-zoom-toolbar .mx-zoom-close {
+  font-size: 14px;
+  padding: 2px 7px;
+}
+
+#mx-hover-zoom-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(15, 18, 24, 0.72);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. Inline AI Tweet Translate Button & Result Card
+   -------------------------------------------------------------------------- */
+
+.mx-translate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 2px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mx-text-secondary, #71767b);
+  cursor: pointer;
+  opacity: 0.78;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.mx-translate-btn:hover {
+  opacity: 1;
+  color: var(--mx-accent, #1d9bf0);
+  background-color: color-mix(in srgb, var(--mx-accent, #1d9bf0) 14%, transparent);
+}
+
+.mx-translate-btn.is-active,
+.mx-translate-btn.is-loading {
+  opacity: 1;
+  color: var(--mx-accent, #1d9bf0);
+}
+
+.mx-translate-btn .mx-spin {
+  animation: mx-rotate 800ms linear infinite;
+}
+
+@keyframes mx-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mx-translation-box {
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--mx-accent, #1d9bf0);
+  background-color: var(--mx-elevated, rgba(128, 128, 128, 0.08));
+  color: var(--mx-text-primary, inherit);
+  font-size: 14.5px;
+  line-height: 1.55;
+  user-select: text;
+  cursor: text;
+}
+
+.mx-translation-box.is-hidden {
+  display: none !important;
+}
+
+.mx-translation-box.is-error {
+  border-left-color: #f43f5e;
+}
+
+.mx-translation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mx-text-secondary, #71767b);
+}
+
+.mx-translation-box.is-error .mx-translation-header {
+  color: #f43f5e;
+}
+
+.mx-translation-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.mx-translation-close:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.mx-translation-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

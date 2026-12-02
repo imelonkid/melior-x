@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# WXT build outputs
+.wxt/
+.output/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Local data & DB
+data/
+*.sqlite
+*.db
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.log
