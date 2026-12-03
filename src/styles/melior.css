@@ -334,17 +334,22 @@ html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[
   backdrop-filter: blur(12px) !important;
 }
 
-html[data-mx-enabled="true"]
-  [data-testid="primaryColumn"]
-  > div
-  > div:has(form[role="search"])
-  div:not([data-testid="SearchBox_Search_Input_label"]):not([role="listbox"]):not([role="listbox"] *):not([id^="typeaheadDropdown"]):not([id^="typeaheadDropdown"] *) {
+/* Only clear the top search bar wrapper row (never touch sibling typeahead dropdowns) */
+html[data-mx-enabled="true"] form[role="search"],
+html[data-mx-enabled="true"] form[role="search"] > div:first-child,
+html[data-mx-enabled="true"] form[role="search"] > div:first-child > div {
   background-color: transparent !important;
 }
 
-/* Search typeahead dropdown ("Recent" / suggestions): solid elevated card so it never bleeds through */
+/* Search typeahead dropdown ("Recent" / suggestions): solid card so it never bleeds through */
 html[data-mx-enabled="true"] [id^="typeaheadDropdown"],
-html[data-mx-enabled="true"] form[role="search"] [role="listbox"] {
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"],
+html[data-mx-enabled="true"] form[role="search"] > div:nth-child(2),
+html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadRecentSearchesItem"]),
+html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadResult"]),
+html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="TypeaheadUser"]),
+html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadEmptySearch"]),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="listbox"] {
   background-color: var(--mx-surface, var(--mx-bg)) !important;
   border: 1px solid var(--mx-border) !important;
   border-radius: 12px !important;
@@ -352,13 +357,10 @@ html[data-mx-enabled="true"] form[role="search"] [role="listbox"] {
 }
 
 html[data-mx-enabled="true"] [id^="typeaheadDropdown"] [role="option"]:hover,
-html[data-mx-enabled="true"] form[role="search"] [role="listbox"] [role="option"]:hover {
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"] [role="option"]:hover,
+html[data-mx-enabled="true"] [data-testid="typeaheadRecentSearchesItem"]:hover,
+html[data-mx-enabled="true"] [data-testid="typeaheadResult"]:hover {
   background-color: var(--mx-surface-hover) !important;
-}
-
-html[data-mx-enabled="true"] form[role="search"],
-html[data-mx-enabled="true"] form[role="search"] > div {
-  background-color: transparent !important;
 }
 
 html[data-mx-enabled="true"] form[role="search"] > div > div:has([data-testid="SearchBox_Search_Input"]),
