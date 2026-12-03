@@ -405,29 +405,39 @@ html[data-mx-enabled="true"] [role="dialog"] span:not(button span):not([role="bu
   color: var(--mx-text-primary) !important;
 }
 
-/* Primary text mapping:
-   - On light themes, only remap dark text (never overwrite white text inside dark buttons).
-   - On dark themes, remap both dark and light text tokens to theme primary text. */
-html[data-mx-enabled="true"] [style*="color: rgb(15, 20, 25)"] {
+/* Primary text mapping across all native X modes (Light / Dim / Lights Out):
+   Remap both dark and light native primary text tokens to the active theme's primary text,
+   so Warm Paper / Pure Light remain crisp even when OS or native X is in dark mode. */
+html[data-mx-enabled="true"] [style*="color: rgb(15, 20, 25)"],
+html[data-mx-enabled="true"] [style*="color: rgb(231, 233, 234)"],
+html[data-mx-enabled="true"] [style*="color: rgb(247, 249, 249)"] {
   color: var(--mx-text-primary) !important;
 }
 
-html[data-mx-enabled="true"][data-mx-dark="true"] [style*="color: rgb(231, 233, 234)"],
-html[data-mx-enabled="true"][data-mx-dark="true"] [style*="color: rgb(247, 249, 249)"] {
+/* Guarantee tweet body & author display names always follow theme primary text */
+html[data-mx-enabled="true"] [data-testid="tweetText"],
+html[data-mx-enabled="true"] [data-testid="tweetText"] span:not(a span),
+html[data-mx-enabled="true"] [data-testid="User-Name"] > div:first-child span {
   color: var(--mx-text-primary) !important;
 }
 
 /* Preserve crisp contrast on solid dark buttons (e.g. Post / Follow) */
-html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"],
-html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] span,
-html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] svg,
-html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"],
-html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"] span {
+html[data-mx-enabled="true"][data-mx-dark="false"] [data-testid="SideNav_NewTweet_Button"] {
+  background-color: #0f1419 !important;
   color: #ffffff !important;
 }
 
 html[data-mx-enabled="true"][data-mx-dark="true"] [data-testid="SideNav_NewTweet_Button"] {
   background-color: var(--mx-accent, #1d9bf0) !important;
+  color: #ffffff !important;
+}
+
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"],
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] span,
+html[data-mx-enabled="true"] [data-testid="SideNav_NewTweet_Button"] svg,
+html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"],
+html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"] span,
+html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"] div {
   color: #ffffff !important;
 }
 
