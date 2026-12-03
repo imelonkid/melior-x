@@ -29,16 +29,16 @@ Existing minimalist Twitter/X extensions strip away the right sidebar — **only
 **Melior X** (*Melior* = Latin for *"Better"*) rethinks the X web experience from the ground up:
 
 - **Zero wasted space** — Removes the right sidebar completely and lets you dial in your exact timeline width (`560px – 1100px`), symmetrically centered, while automatically stepping aside on split-view pages (`/messages`, `/settings`).
-- **4 curated themes + auto system sync** — Switch instantly between **Pure Light**, **Warm Paper**, **Charcoal**, and **OLED Black** (with adaptive extension popup UI, custom accent colors, and typography scaling).
+- **5 curated themes + native base sync** — Switch between **Pure Light**, **Warm Paper**, **Sage Green (Eye Care)**, **Charcoal**, and **OLED Black** (plus **Auto** OS sync). Automatically aligns X's native `night_mode` foundation so every card, search bar, and modal stays consistent.
 - **Zero-click hover image zoom** — Hover any tweet photo to preview the high-res image; press `Space` to **pin** it, drag anywhere, and smoothly trackpad-pinch or scroll to zoom.
-- **Bring-your-own-LLM AI translation** — One-click inline translation right beside every post, supporting **OpenAI, DeepSeek, OpenRouter, Ollama**, and any OpenAI-compatible `/chat/completions` endpoint.
+- **Immersive bilingual AI translation** — One-click line-by-line bilingual translation (plus bottom-card and translation-only modes) right beside every post, supporting **OpenAI, DeepSeek, OpenRouter, Ollama**, and any OpenAI-compatible `/chat/completions` endpoint.
 
 ---
 
-## 🎨 Curated Themes
+## 🎨 5 Curated Themes + Auto Sync
 
 <div align="center">
-  <img src="./docs/assets/themes-showcase.png" alt="Melior X 4 Curated Themes" width="100%" />
+  <img src="./docs/assets/themes-showcase.png" alt="Melior X Curated Themes" width="100%" />
 </div>
 
 | Theme | Aesthetic | Best For |
@@ -74,7 +74,10 @@ Existing minimalist Twitter/X extensions strip away the right sidebar — **only
 
 ### 🤖 OpenAI-Compatible AI Translation
 - Minimal translate icon injected next to each post's `...` menu.
-- Renders a clean, theme-aware inline translation card right below the original tweet (click again to collapse; cached locally in memory to avoid duplicate API calls).
+- **3 switchable display modes** (live-rerendered without extra API calls):
+  - **Bilingual (Default)** — Immersive line-by-line / paragraph-by-paragraph translation right beneath each original line, translated in a single batched LLM request.
+  - **Bottom Card** — Clean theme-aware summary card below the post.
+  - **Replace** — Displays clean translated text only, one click to restore original.
 - **Privacy-first**: Your API Key is stored **strictly locally** in `chrome.storage.local` — never synced to the cloud and never sent anywhere except your configured endpoint.
 
 | Provider Preset | Default Base URL | Example Model |
