@@ -46,6 +46,7 @@ Existing minimalist Twitter/X extensions strip away the right sidebar — **only
 | **Auto (Follow System)** | Syncs with macOS / OS appearance | Seamless day-to-night switching |
 | **Pure Light** | Crisp `#FFFFFF` canvas, high contrast | Bright daytime reading |
 | **Warm Paper** | Low-blue-light `#F7F3EB` warm cream | Long-form reading without eye strain |
+| **Sage Green** | Calm `#E6EFE8` eye-care green tint | Ultra-relaxed extended reading |
 | **Charcoal** | Calm `#16191F` soft dark slate | Everyday dark mode (softer than pure black) |
 | **OLED Black** | True `#000000` canvas, subtle surfaces | OLED displays & late-night browsing |
 

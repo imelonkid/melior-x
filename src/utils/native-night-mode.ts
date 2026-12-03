@@ -14,6 +14,7 @@ export function paletteToNightMode(palette: ThemePalette): '0' | '1' | '2' {
   switch (palette.id) {
     case 'light':
     case 'paper':
+    case 'sage':
       return '0';
     case 'charcoal':
       return '1';

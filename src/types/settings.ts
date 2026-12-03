@@ -1,4 +1,4 @@
-export type ThemePreset = 'auto' | 'light' | 'paper' | 'charcoal' | 'oled';
+export type ThemePreset = 'auto' | 'light' | 'paper' | 'sage' | 'charcoal' | 'oled';
 export type FontSizeScale = 'sm' | 'md' | 'lg';
 export type DefaultHomeTab = 'none' | 'forYou' | 'following';
 
@@ -158,6 +158,21 @@ export const THEME_PALETTES: Record<Exclude<ThemePreset, 'auto'>, ThemePalette> 
     textPrimary: '#24201a',
     textSecondary: '#6b6255',
     headerGlass: 'rgba(247, 243, 235, 0.88)',
+  },
+  sage: {
+    id: 'sage',
+    label: 'Sage Green',
+    description: '清润豆沙绿护眼',
+    isDark: false,
+    bg: '#e6efe8',
+    surface: '#ecf3ee',
+    surfaceHover: '#dce8df',
+    elevated: '#dde9e0',
+    border: '#ccdcd0',
+    borderSoft: '#d6e4da',
+    textPrimary: '#18261d',
+    textSecondary: '#4e6355',
+    headerGlass: 'rgba(230, 239, 232, 0.88)',
   },
   charcoal: {
     id: 'charcoal',

@@ -50,14 +50,68 @@ const NAV_ITEM_OPTIONS: Array<{ key: keyof HiddenNavItems; label: string }> = [
 ];
 
 const THEME_CARDS: Array<{
-  id: Exclude<ThemePreset, 'auto'>;
+  id: ThemePreset;
   label: string;
   sub: string;
+  bg: string;
+  border: string;
+  barPrimary: string;
+  barSecondary: string;
 }> = [
-  { id: 'light', label: 'Pure Light', sub: '极简白' },
-  { id: 'paper', label: 'Warm Paper', sub: '暖纸护眼' },
-  { id: 'charcoal', label: 'Charcoal', sub: '柔暗灰' },
-  { id: 'oled', label: 'OLED Black', sub: '纯黑' },
+  {
+    id: 'auto',
+    label: 'Auto',
+    sub: '跟随系统深浅色',
+    bg: 'linear-gradient(135deg, #ffffff 50%, #16191f 50%)',
+    border: '#cbd5e1',
+    barPrimary: '#1d9bf0',
+    barSecondary: '#64748b',
+  },
+  {
+    id: 'light',
+    label: 'Pure Light',
+    sub: '极简白',
+    bg: THEME_PALETTES.light.bg,
+    border: THEME_PALETTES.light.border,
+    barPrimary: THEME_PALETTES.light.textPrimary,
+    barSecondary: THEME_PALETTES.light.textSecondary,
+  },
+  {
+    id: 'paper',
+    label: 'Warm Paper',
+    sub: '暖纸微黄',
+    bg: THEME_PALETTES.paper.bg,
+    border: THEME_PALETTES.paper.border,
+    barPrimary: THEME_PALETTES.paper.textPrimary,
+    barSecondary: THEME_PALETTES.paper.textSecondary,
+  },
+  {
+    id: 'sage',
+    label: 'Sage Green',
+    sub: '清润绿护眼',
+    bg: THEME_PALETTES.sage.bg,
+    border: THEME_PALETTES.sage.border,
+    barPrimary: THEME_PALETTES.sage.textPrimary,
+    barSecondary: THEME_PALETTES.sage.textSecondary,
+  },
+  {
+    id: 'charcoal',
+    label: 'Charcoal',
+    sub: '柔暗灰',
+    bg: THEME_PALETTES.charcoal.bg,
+    border: THEME_PALETTES.charcoal.border,
+    barPrimary: THEME_PALETTES.charcoal.textPrimary,
+    barSecondary: THEME_PALETTES.charcoal.textSecondary,
+  },
+  {
+    id: 'oled',
+    label: 'OLED Black',
+    sub: '纯黑深色',
+    bg: THEME_PALETTES.oled.bg,
+    border: THEME_PALETTES.oled.border,
+    barPrimary: THEME_PALETTES.oled.textPrimary,
+    barSecondary: THEME_PALETTES.oled.textSecondary,
+  },
 ];
 
 const FONT_OPTIONS: Array<{ value: FontSizeScale; label: string }> = [
@@ -79,10 +133,14 @@ const activePalette = computed(() =>
 const popupStyle = computed(() => {
   const p = activePalette.value;
   const isDark = p.isDark;
+  const lightCard =
+    p.id === 'paper' ? '#efe9dc' : p.id === 'sage' ? '#dae7de' : '#f5f7f8';
+  const lightHover =
+    p.id === 'paper' ? '#e7dfd0' : p.id === 'sage' ? '#cfe0d4' : '#ebeff1';
   return {
     '--u-bg': p.bg,
-    '--u-card': isDark ? p.elevated : p.id === 'paper' ? '#efe9dc' : '#f5f7f8',
-    '--u-card-hover': isDark ? '#2a3140' : p.id === 'paper' ? '#e7dfd0' : '#ebeff1',
+    '--u-card': isDark ? p.elevated : lightCard,
+    '--u-card-hover': isDark ? '#2a3140' : lightHover,
     '--u-pill-active': isDark ? '#2a3140' : '#ffffff',
     '--u-divider': isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(15, 20, 25, 0.07)',
     '--u-text': p.textPrimary,
@@ -355,22 +413,6 @@ async function handleReset() {
       <section v-if="activeTab === 'theme'" class="panel">
         <div class="group-title">外观主题</div>
         <div class="card">
-          <label class="row">
-            <span class="row-label">跟随系统深浅色</span>
-            <span class="switch">
-              <input
-                type="checkbox"
-                :checked="settings.theme.preset === 'auto'"
-                @change="
-                  settings.theme.preset = ($event.target as HTMLInputElement).checked
-                    ? 'auto'
-                    : activePalette.id
-                "
-              />
-              <span class="slider" />
-            </span>
-          </label>
-
           <div class="theme-grid">
             <button
               v-for="item in THEME_CARDS"
@@ -382,17 +424,17 @@ async function handleReset() {
               <span
                 class="tile-preview"
                 :style="{
-                  background: THEME_PALETTES[item.id].bg,
-                  borderColor: THEME_PALETTES[item.id].border,
+                  background: item.bg,
+                  borderColor: item.border,
                 }"
               >
                 <span
                   class="tile-bar"
-                  :style="{ background: THEME_PALETTES[item.id].textPrimary }"
+                  :style="{ background: item.barPrimary }"
                 />
                 <span
                   class="tile-bar short"
-                  :style="{ background: THEME_PALETTES[item.id].textSecondary }"
+                  :style="{ background: item.barSecondary }"
                 />
               </span>
               <span class="tile-title">{{ item.label }}</span>
