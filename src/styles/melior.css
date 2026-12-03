@@ -338,8 +338,22 @@ html[data-mx-enabled="true"]
   [data-testid="primaryColumn"]
   > div
   > div:has(form[role="search"])
-  div:not([data-testid="SearchBox_Search_Input_label"]) {
+  div:not([data-testid="SearchBox_Search_Input_label"]):not([role="listbox"]):not([role="listbox"] *):not([id^="typeaheadDropdown"]):not([id^="typeaheadDropdown"] *) {
   background-color: transparent !important;
+}
+
+/* Search typeahead dropdown ("Recent" / suggestions): solid elevated card so it never bleeds through */
+html[data-mx-enabled="true"] [id^="typeaheadDropdown"],
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"] {
+  background-color: var(--mx-surface, var(--mx-bg)) !important;
+  border: 1px solid var(--mx-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-mx-enabled="true"] [id^="typeaheadDropdown"] [role="option"]:hover,
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"] [role="option"]:hover {
+  background-color: var(--mx-surface-hover) !important;
 }
 
 html[data-mx-enabled="true"] form[role="search"],
@@ -441,10 +455,11 @@ html[data-mx-enabled="true"] [style*="background-color: rgb(15, 20, 25)"] div {
   color: #ffffff !important;
 }
 
-/* Prevent browser default blue/purple link colors on left navigation icons */
+/* Prevent browser default blue/purple link colors on left navigation icons & brand logo */
 html[data-mx-enabled="true"] header[role="banner"] a,
 html[data-mx-enabled="true"] header[role="banner"] a:visited,
-html[data-mx-enabled="true"] header[role="banner"] button {
+html[data-mx-enabled="true"] header[role="banner"] button,
+html[data-mx-enabled="true"] header[role="banner"] h1 svg {
   color: var(--mx-text-primary) !important;
 }
 
