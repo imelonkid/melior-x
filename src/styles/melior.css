@@ -340,7 +340,9 @@ html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[
 html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div > div > div,
 html[data-mx-enabled="true"] form[role="search"],
 html[data-mx-enabled="true"] form[role="search"] > div:first-child,
-html[data-mx-enabled="true"] form[role="search"] > div:first-child > div {
+html[data-mx-enabled="true"] form[role="search"] > div:first-child div:not([data-testid="SearchBox_Search_Input_label"]),
+html[data-mx-enabled="true"] div:has(> form[role="search"]),
+html[data-mx-enabled="true"] div:has(> [data-testid="SearchBox_Search_Input_label"]) {
   background-color: transparent !important;
 }
 
@@ -430,10 +432,12 @@ html[data-mx-enabled="true"] [style*="color: rgb(247, 249, 249)"] {
   color: var(--mx-text-primary) !important;
 }
 
-/* Guarantee tweet body & author display names always follow theme primary text */
+/* Guarantee tweet body, section headings (e.g. Explore "Sports") & author names always follow theme primary text */
 html[data-mx-enabled="true"] [data-testid="tweetText"],
 html[data-mx-enabled="true"] [data-testid="tweetText"] span:not(a span),
-html[data-mx-enabled="true"] [data-testid="User-Name"] > div:first-child span {
+html[data-mx-enabled="true"] [data-testid="User-Name"] > div:first-child span,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="heading"]:not(button *):not([role="button"] *),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="heading"]:not(button *):not([role="button"] *) span {
   color: var(--mx-text-primary) !important;
 }
 
