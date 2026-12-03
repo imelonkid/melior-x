@@ -75,25 +75,28 @@ html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-center="true"]
 
 /* Split-view pages (/settings, /messages): keep two-pane layout cleanly beside left nav & apply theme bg */
 html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] {
-  flex: 1 1 auto !important;
+  flex: 1 1 0% !important;
   min-width: 0 !important;
+  width: auto !important;
   align-items: flex-start !important;
 }
 
-html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] > div {
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] > div,
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] > div > div {
   width: 100% !important;
   max-width: 1050px !important;
   min-width: 0 !important;
 }
 
 html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] section,
-html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] section > div,
+html[data-mx-enabled="true"][data-mx-route="split"] [aria-labelledby="detail-header"],
 html[data-mx-enabled="true"][data-mx-route="split"] [data-testid="DMDrawer"] {
   background-color: var(--mx-bg) !important;
 }
 
-html[data-mx-enabled="true"][data-mx-route="split"] [role="tablist"] a[role="tab"],
-html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] a[href^="/settings/"] {
+html[data-mx-enabled="true"][data-mx-route="split"]
+  main[role="main"]
+  div:not([role="switch"]):not([role="switch"] *):not([role="checkbox"]):not([role="checkbox"] *):not([role="button"]):not([role="button"] *):not(button):not(button *) {
   background-color: transparent !important;
 }
 
@@ -107,6 +110,7 @@ html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] a[href^="/
    -------------------------------------------------------------------------- */
 
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] {
+  position: relative !important;
   flex: 0 0 232px !important;
   align-items: flex-start !important;
   width: 232px !important;
@@ -118,6 +122,7 @@ html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] 
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div,
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div > div,
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div > div > div {
+  left: 0 !important;
   width: 232px !important;
   min-width: 232px !important;
   max-width: 232px !important;
@@ -132,6 +137,7 @@ html[data-mx-enabled="true"][data-mx-compact-nav="false"]
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] {
+  position: relative !important;
   flex: 0 0 76px !important;
   align-items: flex-start !important;
   width: 76px !important;
@@ -143,6 +149,7 @@ html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] {
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div,
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div > div,
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div > div > div {
+  left: 0 !important;
   width: 76px !important;
   min-width: 76px !important;
   max-width: 76px !important;
