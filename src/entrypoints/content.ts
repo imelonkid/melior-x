@@ -7,7 +7,10 @@ import {
   syncNativeNightMode,
 } from '../utils/native-night-mode';
 import { getSettings, onSettingsChange } from '../utils/storage';
-import { injectTranslateButtons } from '../utils/tweet-translator';
+import {
+  injectTranslateButtons,
+  setTranslateDisplayMode,
+} from '../utils/tweet-translator';
 
 const AD_LABELS = new Set(['Ad', 'Promoted', '广告', 'プロモーション', 'Anuncio']);
 const FOR_YOU_LABELS = ['For you', '为你推荐', 'おすすめ', 'Para ti'];
@@ -56,11 +59,12 @@ export default defineContentScript({
       currentSettings = next;
       refreshDocument();
       syncNativeNightMode(currentSettings, darkMedia.matches, bootNightMode);
+      setTranslateDisplayMode(next.translate.displayMode);
       if (!next.enabled || !next.feed.hideAds) {
         clearHiddenAds();
       }
       if (!next.enabled || !next.translate.enabled) {
-        injectTranslateButtons(false);
+        injectTranslateButtons(false, next.translate.displayMode);
       }
       scheduleDomPass();
     });
@@ -157,7 +161,10 @@ export default defineContentScript({
       if (!currentSettings.enabled) return;
       hidePromotedTweets();
       maybeSwitchHomeTab();
-      injectTranslateButtons(currentSettings.translate.enabled);
+      injectTranslateButtons(
+        currentSettings.translate.enabled,
+        currentSettings.translate.displayMode,
+      );
     }
 
     function scheduleDomPass() {

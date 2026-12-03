@@ -1,6 +1,7 @@
 export type ThemePreset = 'auto' | 'light' | 'paper' | 'sage' | 'charcoal' | 'oled';
 export type FontSizeScale = 'sm' | 'md' | 'lg';
 export type DefaultHomeTab = 'none' | 'forYou' | 'following';
+export type TranslateDisplayMode = 'bilingual' | 'block' | 'replace';
 
 export interface HiddenNavItems {
   grok: boolean;
@@ -37,6 +38,7 @@ export interface MeliorSettings {
   };
   translate: {
     enabled: boolean;
+    displayMode: TranslateDisplayMode;
     baseUrl: string;
     model: string;
     targetLang: string;
@@ -76,6 +78,7 @@ export const DEFAULT_SETTINGS: MeliorSettings = {
   },
   translate: {
     enabled: true,
+    displayMode: 'bilingual',
     baseUrl: 'https://api.openai.com/v1',
     model: 'gpt-4o-mini',
     targetLang: '简体中文',

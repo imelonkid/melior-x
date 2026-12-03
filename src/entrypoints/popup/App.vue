@@ -12,6 +12,7 @@ import {
   type HiddenNavItems,
   type MeliorSettings,
   type ThemePreset,
+  type TranslateDisplayMode,
 } from '../../types/settings';
 import { resolveThemePalette } from '../../utils/apply-settings';
 import {
@@ -124,6 +125,12 @@ const HOME_TAB_OPTIONS: Array<{ value: DefaultHomeTab; label: string }> = [
   { value: 'forYou', label: 'For you' },
   { value: 'following', label: 'Following' },
   { value: 'none', label: '原生' },
+];
+
+const TRANSLATE_MODE_OPTIONS: Array<{ value: TranslateDisplayMode; label: string }> = [
+  { value: 'bilingual', label: '双语对照' },
+  { value: 'block', label: '底部卡片' },
+  { value: 'replace', label: '仅译文' },
 ];
 
 const activePalette = computed(() =>
@@ -566,6 +573,23 @@ async function handleReset() {
               <span class="slider" />
             </span>
           </label>
+
+          <div class="sep" />
+
+          <div class="row">
+            <span class="row-label">译文样式</span>
+            <div class="mini-seg">
+              <button
+                v-for="opt in TRANSLATE_MODE_OPTIONS"
+                :key="opt.value"
+                class="mini-btn"
+                :class="{ active: settings.translate.displayMode === opt.value }"
+                @click="settings.translate.displayMode = opt.value"
+              >
+                {{ opt.label }}
+              </button>
+            </div>
+          </div>
 
           <div class="sep" />
 
