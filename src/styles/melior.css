@@ -73,16 +73,46 @@ html[data-mx-enabled="true"][data-mx-route="timeline"][data-mx-center="true"]
   margin-right: auto !important;
 }
 
+/* Split-view pages (/settings, /messages): keep two-pane layout cleanly beside left nav & apply theme bg */
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  align-items: flex-start !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] > div {
+  width: 100% !important;
+  max-width: 1050px !important;
+  min-width: 0 !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] section,
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] section > div,
+html[data-mx-enabled="true"][data-mx-route="split"] [data-testid="DMDrawer"] {
+  background-color: var(--mx-bg) !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="split"] [role="tablist"] a[role="tab"],
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] a[href^="/settings/"] {
+  background-color: transparent !important;
+}
+
+html[data-mx-enabled="true"][data-mx-route="split"] [role="tablist"] a[role="tab"]:hover,
+html[data-mx-enabled="true"][data-mx-route="split"] main[role="main"] a[href^="/settings/"]:hover {
+  background-color: var(--mx-surface-hover) !important;
+}
+
 /* --------------------------------------------------------------------------
    2. Left Navigation Rail (Compact 76px vs Slim Expanded 232px)
    -------------------------------------------------------------------------- */
 
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] {
-  flex-grow: 0 !important;
+  flex: 0 0 232px !important;
   align-items: flex-start !important;
   width: 232px !important;
   min-width: 232px !important;
   max-width: 232px !important;
+  z-index: 4 !important;
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] > div,
@@ -92,6 +122,7 @@ html[data-mx-enabled="true"][data-mx-compact-nav="false"] header[role="banner"] 
   min-width: 232px !important;
   max-width: 232px !important;
   align-items: flex-start !important;
+  background-color: var(--mx-bg) !important;
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="false"]
@@ -101,11 +132,12 @@ html[data-mx-enabled="true"][data-mx-compact-nav="false"]
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] {
-  flex-grow: 0 !important;
+  flex: 0 0 76px !important;
   align-items: flex-start !important;
   width: 76px !important;
   min-width: 76px !important;
   max-width: 76px !important;
+  z-index: 4 !important;
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] > div,
@@ -115,6 +147,7 @@ html[data-mx-enabled="true"][data-mx-compact-nav="true"] header[role="banner"] >
   min-width: 76px !important;
   max-width: 76px !important;
   align-items: center !important;
+  background-color: var(--mx-bg) !important;
 }
 
 html[data-mx-enabled="true"][data-mx-compact-nav="true"]
