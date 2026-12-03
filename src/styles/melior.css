@@ -253,8 +253,8 @@ html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([role
 html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([role="tablist"]) > div > div,
 html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="tablist"],
 html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="tab"],
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="app-bar-back"]) div:not([data-testid="app-bar-back"]):not([data-testid="app-bar-back"] *),
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:first-child:has(h2[role="heading"]) div:not(button):not(button *) {
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has([data-testid="app-bar-back"]):not(:has(form[role="search"])) div:not([data-testid="app-bar-back"]):not([data-testid="app-bar-back"] *),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:first-child:has(h2[role="heading"]):not(:has(form[role="search"])) div:not(button):not(button *) {
   background-color: transparent !important;
 }
 
@@ -334,39 +334,21 @@ html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[
   backdrop-filter: blur(12px) !important;
 }
 
-/* Only clear the top search bar wrapper row (never touch sibling typeahead dropdowns) */
+/* Clear outer header wrappers around form[role="search"] without touching the typeahead dropdown */
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div > div,
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div > div > div,
 html[data-mx-enabled="true"] form[role="search"],
 html[data-mx-enabled="true"] form[role="search"] > div:first-child,
 html[data-mx-enabled="true"] form[role="search"] > div:first-child > div {
   background-color: transparent !important;
 }
 
-/* Search typeahead dropdown ("Recent" / suggestions): solid card so it never bleeds through */
-html[data-mx-enabled="true"] [id^="typeaheadDropdown"],
-html[data-mx-enabled="true"] form[role="search"] [role="listbox"],
-html[data-mx-enabled="true"] form[role="search"] > div:nth-child(2),
-html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadRecentSearchesItem"]),
-html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadResult"]),
-html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="TypeaheadUser"]),
-html[data-mx-enabled="true"] form[role="search"] > div:has([data-testid="typeaheadEmptySearch"]),
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="listbox"] {
-  background-color: var(--mx-surface, var(--mx-bg)) !important;
-  border: 1px solid var(--mx-border) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
-}
-
-html[data-mx-enabled="true"] [id^="typeaheadDropdown"] [role="option"]:hover,
-html[data-mx-enabled="true"] form[role="search"] [role="listbox"] [role="option"]:hover,
-html[data-mx-enabled="true"] [data-testid="typeaheadRecentSearchesItem"]:hover,
-html[data-mx-enabled="true"] [data-testid="typeaheadResult"]:hover {
-  background-color: var(--mx-surface-hover) !important;
-}
-
-html[data-mx-enabled="true"] form[role="search"] > div > div:has([data-testid="SearchBox_Search_Input"]),
+/* Pill-shaped search input container */
 html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input_label"] {
   background-color: var(--mx-elevated) !important;
   border: 1px solid var(--mx-border) !important;
+  border-radius: 9999px !important;
   color: var(--mx-text-primary) !important;
 }
 
@@ -381,6 +363,24 @@ html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input"]::placeholder
 
 html[data-mx-enabled="true"] form[role="search"] svg {
   color: var(--mx-text-secondary) !important;
+}
+
+/* Search typeahead dropdown ("Recent" / suggestions): solid elevated card */
+html[data-mx-enabled="true"] [id^="typeaheadDropdown"],
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"],
+html[data-mx-enabled="true"] form[role="search"] > div:nth-child(2),
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] [role="listbox"] {
+  background-color: var(--mx-surface, var(--mx-bg)) !important;
+  border: 1px solid var(--mx-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-mx-enabled="true"] [id^="typeaheadDropdown"] [role="option"]:hover,
+html[data-mx-enabled="true"] form[role="search"] [role="listbox"] [role="option"]:hover,
+html[data-mx-enabled="true"] [data-testid="typeaheadRecentSearchesItem"]:hover,
+html[data-mx-enabled="true"] [data-testid="typeaheadResult"]:hover {
+  background-color: var(--mx-surface-hover) !important;
 }
 
 /* Modal dialogs (e.g. Edit Timelines, Lists, Settings modals)
