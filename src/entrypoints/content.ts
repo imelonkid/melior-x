@@ -2,6 +2,10 @@ import '../styles/melior.css';
 import { DEFAULT_SETTINGS, type MeliorSettings } from '../types/settings';
 import { applySettingsToDocument, detectRouteMode } from '../utils/apply-settings';
 import { createHoverZoomController } from '../utils/hover-zoom';
+import {
+  applyCachedNightModeAtStart,
+  syncNativeNightMode,
+} from '../utils/native-night-mode';
 import { getSettings, onSettingsChange } from '../utils/storage';
 import { injectTranslateButtons } from '../utils/tweet-translator';
 
@@ -16,6 +20,9 @@ export default defineContentScript({
   main() {
     const root = document.documentElement;
     const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // Pre-align X's native `night_mode` cookie synchronously before X scripts boot
+    const bootNightMode = applyCachedNightModeAtStart(darkMedia.matches);
 
     let currentSettings: MeliorSettings = structuredClone(DEFAULT_SETTINGS);
     let lastPath = window.location.pathname;
@@ -40,6 +47,7 @@ export default defineContentScript({
     void getSettings().then((loaded) => {
       currentSettings = loaded;
       refreshDocument();
+      syncNativeNightMode(currentSettings, darkMedia.matches, bootNightMode);
       scheduleDomPass();
     });
 
@@ -47,6 +55,7 @@ export default defineContentScript({
     onSettingsChange((next) => {
       currentSettings = next;
       refreshDocument();
+      syncNativeNightMode(currentSettings, darkMedia.matches, bootNightMode);
       if (!next.enabled || !next.feed.hideAds) {
         clearHiddenAds();
       }
@@ -60,6 +69,7 @@ export default defineContentScript({
     darkMedia.addEventListener('change', () => {
       if (currentSettings.theme.preset === 'auto') {
         refreshDocument();
+        syncNativeNightMode(currentSettings, darkMedia.matches, bootNightMode);
       }
     });
 

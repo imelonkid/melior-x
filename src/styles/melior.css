@@ -334,20 +334,15 @@ html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[
   backdrop-filter: blur(12px) !important;
 }
 
-/* Clear outer header wrappers around form[role="search"] without touching the typeahead dropdown */
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div,
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div > div,
-html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) > div > div > div,
+/* Clear every nested wrapper between the sticky bar and form[role="search"] without touching dropdowns */
+html[data-mx-enabled="true"] [data-testid="primaryColumn"] > div > div:has(form[role="search"]) div:has(form[role="search"]),
 html[data-mx-enabled="true"] form[role="search"],
-html[data-mx-enabled="true"] form[role="search"] > div:first-child,
-html[data-mx-enabled="true"] form[role="search"] > div:first-child div:not([data-testid="SearchBox_Search_Input_label"]),
-html[data-mx-enabled="true"] div:has(> form[role="search"]),
-html[data-mx-enabled="true"] div:has(> [data-testid="SearchBox_Search_Input_label"]) {
+html[data-mx-enabled="true"] form[role="search"] > div:first-child {
   background-color: transparent !important;
 }
 
-/* Pill-shaped search input container */
-html[data-mx-enabled="true"] [data-testid="SearchBox_Search_Input_label"] {
+/* Pill-shaped search input container (first child inside form[role="search"]) */
+html[data-mx-enabled="true"] form[role="search"] > div:first-child > div {
   background-color: var(--mx-elevated) !important;
   border: 1px solid var(--mx-border) !important;
   border-radius: 9999px !important;
